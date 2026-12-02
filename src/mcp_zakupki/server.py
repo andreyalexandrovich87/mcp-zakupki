@@ -28,6 +28,7 @@ import sys
 from typing import Annotated, Any
 
 from fastmcp import FastMCP
+from fastmcp.server.auth import StaticTokenVerifier
 from pydantic import Field
 
 from . import __version__
@@ -53,6 +54,9 @@ from .tools import (
 logger = logging.getLogger("mcp_zakupki")
 
 mcp: FastMCP = FastMCP(
+       auth=StaticTokenVerifier(
+        tokens={os.environ["MCP_AUTH_TOKEN"]: {"client_id": "make", "scopes": []}}
+    ),
     name="atomno-mcp-zakupki",
     instructions=(
         "Сервер для работы с порталом российских госзакупок zakupki.gov.ru "
