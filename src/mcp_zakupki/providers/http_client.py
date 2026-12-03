@@ -130,7 +130,7 @@ class HttpAdapter:
                 data=data,
             )
         except (httpx.NetworkError, httpx.TimeoutException) as exc:
-            logger.warning("%s: network error %s — retry possible", provider_name, exc)
+            logger.warning("%s: network error %s: %r — retry possible", provider_name, type(exc).__name__, exc) 
             raise TransientUpstreamError(str(exc)) from exc
 
         if response.status_code in {502, 503, 504}:
