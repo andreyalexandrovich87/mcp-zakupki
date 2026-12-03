@@ -131,6 +131,11 @@ class HttpAdapter:
             )
         except (httpx.NetworkError, httpx.TimeoutException) as exc:
             logger.warning("%s: network error %s: %r — retry possible", provider_name, type(exc).__name__, exc) 
+            try:
+                probe = await client.get("https://example.com", timeout=5.0)
+                logger.warning("NET_TEST: HTTP %s", probe.status_code)
+            except Exception as probe_exc:
+                logger.warning("NET_TEST: %r", probe_exc)
             raise TransientUpstreamError(str(exc)) from exc
 
         if response.status_code in {502, 503, 504}:
